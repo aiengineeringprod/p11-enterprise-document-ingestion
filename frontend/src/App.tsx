@@ -8,6 +8,7 @@ import type { LucideIcon } from "lucide-react";
 import Knowledge from "./Knowledge";
 import { Pipeline } from "./Pipeline";
 import Quiz from "./Quiz";
+import BookLink from "./BookLink";
 import {
   allowedClassifications, describeOutcome, formatStatus, runningStage, validateFile, validatePaste,
 } from "./logic";
@@ -16,7 +17,7 @@ import type {
   ApiOperation, Classification, DocumentDetail, DocumentSummary, Job, SearchHit, SearchResponse, Session,
 } from "./types";
 
-const KNOWLEDGE_PAGES = ["About this Project", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
+const KNOWLEDGE_PAGES = ["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
 const WRITER_ROLES = ["contributor", "steward"];
 
 const message = (failure: unknown, fallback: string) => (failure instanceof Error ? failure.message : fallback);
@@ -372,6 +373,7 @@ export default function App() {
         </section>}
 
         {KNOWLEDGE_PAGES.includes(page) && page !== "API Explorer" && <Knowledge page={page} module={module} setModule={setModule} source={source} />}
+        {page === "From the Book" && <BookLink />}
         {page === "Check My Understanding" && <Quiz />}
         <footer><span>P11 / Enterprise Document Ingestion</span><span>Learning project. Fixture embeddings by default. No production certification.</span></footer>
       </main>
