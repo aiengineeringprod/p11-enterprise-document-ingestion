@@ -208,7 +208,7 @@ export default function App() {
     className={`nav-item ${page === label ? "active" : ""} ${sub ? "sub" : ""}`}
     aria-current={page === label ? "page" : undefined} onClick={() => setPage(label)}>
     <Icon size={17} /><span>{label}</span>{page === label && <span className="nav-indicator" />}</button>;
-  const knowledgeIcons: LucideIcon[] = [FileText, Code2, Layers, BookOpen, Braces];
+  const knowledgeIcons: LucideIcon[] = [FileText, BookOpen, Code2, Layers, BookOpen, Braces];
 
   return <div className="app-shell">
     <aside className="sidebar">

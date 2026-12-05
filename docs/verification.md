@@ -1,5 +1,14 @@
 # Verification evidence
 
+## Current release-readiness campaign
+
+Fresh Compose and browser checks are tracked in the
+[portfolio registry](../../project-status.json), independently of the historical
+results below. The campaign uncovered a startup crash: adding "From the Book"
+had left the knowledge-navigation icon list one entry short. The missing icon
+is corrected, with a render regression test covering the disconnected workspace
+and every knowledge-navigation item. evidence
+
 Recorded on 2026-12-03 (macOS, Apple Silicon). Read the **Not verified** section first.
 
 ## What was run

@@ -7,10 +7,12 @@ with pgvector. Azure OpenAI embeddings sit behind an adapter, and an offline
 deterministic fixture is the default.
 
 **Implementation:** P11 only. Other PRDs remain separate projects.
-**Status:** backend tests (96) and frontend tests (9) pass natively, the browser
-flow passes, and the production build succeeds. **Docker Compose startup was not
-verified** because the Docker Desktop engine did not respond in this session.
-Live Azure was not called. See [verification evidence](docs/verification.md).
+**Status:** fresh Docker Compose configuration, image builds, backend and UI
+tests, readiness, HTTP and browser checks are recorded in the
+[portfolio registry](../project-status.json). The campaign also fixes a
+navigation-icon startup crash and adds a render regression test.
+Live Azure was not called. Earlier native results remain historical
+[verification evidence](docs/verification.md).
 
 ## Run with Docker Compose
 
@@ -199,3 +201,27 @@ Threat coverage is limited to the adversarial tests in `backend/tests/test_adver
   or key rotation. Retention is by explicit delete only.
 - Cancellation is checked between stages. A running embedding call is not interrupted.
 - This is a teaching implementation, not a certified production system.
+
+<!-- COMPOSE_CI:START -->
+## Portable Compose CI
+
+The [Compose CI workflow](.github/workflows/compose-ci.yml) runs on pull requests,
+pushes to `main`/`master`, and manual dispatch. It builds images, executes backend
+and frontend tests, starts a fresh fixture stack, and checks readiness, OpenAPI
+and Swagger through the UI proxy.
+This reference project also runs Playwright scenarios; install frontend dependencies and Chromium before running locally.
+
+Run the same checks from this project directory:
+
+```bash
+python3 .github/scripts/compose_ci.py --project-id p11 --browser
+```
+
+CI generates temporary credentials from `.env.example`; it does not read or
+overwrite your `.env`. It removes only its own temporary Compose stack and volumes.
+Safe summaries, redacted logs and available browser screenshots are written to
+`ci-artifacts/` (git-ignored). No Azure credentials or paid model calls are required.
+
+Workflow presence/configuration validation is not a hosted CI success claim,
+live Azure verification or production certification.
+<!-- COMPOSE_CI:END -->
